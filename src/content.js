@@ -5,6 +5,22 @@ const shared = {
   linkedin: 'https://www.linkedin.com/in/abdelazizabuthuraya',
   github: 'https://github.com/azizkza99',
   portfolio: 'https://cv-ruby-two.vercel.app',
+  // Months each role and degree ran, shared by both languages and listed in
+  // the same order as content[lang].experience and content[lang].education.
+  experienceTimeline: [
+    { start: [2026, 6], end: null, track: 'procurement' },
+    { start: [2026, 8], end: null, track: 'digital' },
+    { start: [2025, 8], end: [2025, 10], track: 'operations' },
+    { start: [2025, 1], end: [2025, 7], track: 'operations' },
+    { start: [2024, 7], end: [2024, 8], track: 'engineering' },
+    { start: [2022, 7], end: [2022, 8], track: 'engineering' },
+  ],
+  educationTimeline: [
+    { start: [2020, 9], end: [2024, 10] },
+    { start: [2026, 1], end: [2026, 5] },
+  ],
+  focusTracks: ['procurement', 'operations', 'engineering', 'digital'],
+  skillTracks: ['procurement', 'operations', 'engineering', 'digital', 'digital', null],
   projects: [
     {
       id: 'form',
@@ -53,11 +69,10 @@ export const content = {
     skip: 'Skip to content',
     navigationLabel: 'Main navigation',
     name: 'Abdelaziz Abuthuraya',
-    brandRole: 'Industrial Engineering · Procurement · AI Automation',
+    brandRole: 'Industrial engineer, procurement and automation',
     role: 'Industrial engineer turning procurement, operations, and data into smarter workflows.',
     location: 'Jeddah, Saudi Arabia',
-    availability: 'Procurement Specialist in Jeddah • Open to opportunities across Saudi Arabia',
-    eyebrow: 'Procurement • Supply chain • Production planning • AI automation',
+    availability: 'Procurement Specialist in Jeddah, open to roles across Saudi Arabia',
     intro: 'I combine hands-on procurement, manufacturing, and EPC experience with AI-powered automation and bilingual software, so purchasing, production, and decisions run with less friction and clearer data.',
     contact: 'Start a conversation',
     download: 'Download English CV',
@@ -65,16 +80,21 @@ export const content = {
     downloadHref: '/resumes/Abdelaziz-Abuthuraya-CV-EN.pdf',
     language: 'العربية',
     languageLabel: 'Switch to Arabic',
-    dashboardLabel: 'Professional profile summary',
     status: 'Open to opportunities',
-    dashboardText: 'Engineering judgment, operational context, and digital execution in one profile.',
-    nowLabel: 'Now',
-    now: [
-      { title: 'Procurement Specialist', org: 'Al Razzaz Establishment for Cash Transportation', date: 'Jun 2026 – Present' },
-      { title: 'Web & AI Automation Builder', org: 'Freelance · Remote', date: 'Aug 2026 – Present' },
-    ],
-    dashboardItems: ['Procurement', 'Supply chain', 'Planning', 'AI automation'],
     currentBadge: 'Current',
+    chart: {
+      title: 'Career timeline',
+      caption: 'Each bar is a role or a degree, placed on the months it ran. Select a bar to read the details.',
+      today: 'Today',
+      ongoing: 'ongoing',
+    },
+    tracks: {
+      procurement: 'Procurement',
+      operations: 'Production and operations',
+      engineering: 'Engineering and EPC',
+      digital: 'Digital and automation',
+      education: 'Education',
+    },
     nav: ['Profile', 'Experience', 'Projects', 'Skills', 'Education'],
     navIds: ['about', 'experience', 'projects', 'skills', 'education'],
     sections: {
@@ -83,13 +103,6 @@ export const content = {
       projects: 'Deployed systems, not static mockups',
       skills: 'Engineering and technical capabilities',
       education: 'Education and analytical case studies',
-    },
-    sectionEyebrows: {
-      about: 'Professional profile',
-      experience: 'Experience',
-      projects: 'Selected work',
-      skills: 'Toolkit',
-      education: 'Academic foundation',
     },
     summary: 'Industrial Engineering graduate currently working as a Procurement Specialist in Saudi Arabia, with earlier hands-on experience in production planning, manufacturing operations, quality inspection, process improvement, and EPC coordination. Alongside this, I build AI-powered automations and bilingual web tools that remove manual reporting and repetitive work.',
     focus: [
@@ -120,7 +133,7 @@ export const content = {
       {
         role: 'Web & AI Automation Builder',
         company: 'Freelance',
-        place: 'Jeddah · Remote',
+        place: 'Jeddah and remote',
         date: 'Aug 2026 – Present',
         current: true,
         bullets: [
@@ -241,7 +254,7 @@ export const content = {
         school: 'Üsküdar University',
         place: 'Istanbul, Türkiye',
         date: '2020 – 2024',
-        detail: 'English-taught program · Graduated October 2024',
+        detail: 'English-taught program, graduated October 2024',
       },
       {
         degree: "Master's Coursework in Industrial Engineering",
@@ -278,11 +291,10 @@ export const content = {
     skip: 'انتقل إلى المحتوى',
     navigationLabel: 'التنقل الرئيسي',
     name: 'عبد العزيز أبو ثريا',
-    brandRole: 'الهندسة الصناعية · المشتريات · الأتمتة بالذكاء الاصطناعي',
+    brandRole: 'مهندس صناعي في المشتريات والأتمتة',
     role: 'مهندس صناعي يحوّل المشتريات والعمليات والبيانات إلى سير عمل أذكى.',
     location: 'جدة، المملكة العربية السعودية',
-    availability: 'أخصائي مشتريات في جدة • متاح للفرص في مختلف مناطق المملكة',
-    eyebrow: 'المشتريات • سلاسل الإمداد • تخطيط الإنتاج • الأتمتة بالذكاء الاصطناعي',
+    availability: 'أخصائي مشتريات في جدة، ومتاح للفرص في مختلف مناطق المملكة',
     intro: 'أجمع بين الخبرة العملية في المشتريات والتصنيع ومشاريع EPC والأتمتة بالذكاء الاصطناعي والبرمجيات ثنائية اللغة، لتسير عمليات الشراء والإنتاج والقرارات بسلاسة أكبر وبيانات أوضح.',
     contact: 'ابدأ محادثة',
     download: 'تحميل السيرة العربية',
@@ -290,16 +302,21 @@ export const content = {
     downloadHref: '/resumes/Abdelaziz-Abuthuraya-CV-AR.pdf',
     language: 'English',
     languageLabel: 'Switch to English',
-    dashboardLabel: 'ملخص الملف المهني',
     status: 'متاح للفرص',
-    dashboardText: 'حكم هندسي وسياق تشغيلي وتنفيذ رقمي في ملف مهني واحد.',
-    nowLabel: 'حاليًا',
-    now: [
-      { title: 'أخصائي مشتريات', org: 'مؤسسة الرزاز لنقل الأموال', date: 'يونيو 2026 – حتى الآن' },
-      { title: 'مطور ويب وأتمتة بالذكاء الاصطناعي', org: 'عمل حر · عن بُعد', date: 'أغسطس 2026 – حتى الآن' },
-    ],
-    dashboardItems: ['المشتريات', 'سلاسل الإمداد', 'التخطيط', 'الأتمتة الذكية'],
     currentBadge: 'حالي',
+    chart: {
+      title: 'المسيرة على خط زمني',
+      caption: 'كل شريط دور وظيفي أو مرحلة دراسية بحسب أشهرها الفعلية. اختر شريطًا لقراءة التفاصيل.',
+      today: 'اليوم',
+      ongoing: 'مستمر',
+    },
+    tracks: {
+      procurement: 'المشتريات',
+      operations: 'الإنتاج والعمليات',
+      engineering: 'الهندسة ومشاريع EPC',
+      digital: 'الرقمنة والأتمتة',
+      education: 'التعليم',
+    },
     nav: ['نبذة', 'الخبرة', 'المشاريع', 'المهارات', 'التعليم'],
     navIds: ['about', 'experience', 'projects', 'skills', 'education'],
     sections: {
@@ -308,13 +325,6 @@ export const content = {
       projects: 'أنظمة منشورة وليست مجرد تصاميم ثابتة',
       skills: 'قدرات هندسية وتقنية',
       education: 'التعليم ودراسات الحالة التحليلية',
-    },
-    sectionEyebrows: {
-      about: 'الملف المهني',
-      experience: 'الخبرة',
-      projects: 'أعمال مختارة',
-      skills: 'مجموعة الأدوات',
-      education: 'الأساس الأكاديمي',
     },
     summary: 'خريج هندسة صناعية أعمل حاليًا أخصائي مشتريات في المملكة، مع خبرة سابقة عملية في تخطيط الإنتاج وعمليات التصنيع وفحص الجودة وتحسين العمليات وتنسيق مشاريع EPC. وإلى جانب ذلك أبني أتمتة بالذكاء الاصطناعي وأدوات ويب ثنائية اللغة تقلل التقارير اليدوية والأعمال المتكررة.',
     focus: [
@@ -345,7 +355,7 @@ export const content = {
       {
         role: 'مطور ويب وأتمتة بالذكاء الاصطناعي',
         company: 'عمل حر',
-        place: 'جدة · عن بُعد',
+        place: 'جدة وعن بُعد',
         date: 'أغسطس 2026 – حتى الآن',
         current: true,
         bullets: [
@@ -466,7 +476,7 @@ export const content = {
         school: 'Üsküdar University',
         place: 'إسطنبول، تركيا',
         date: '2020 – 2024',
-        detail: 'برنامج يُدرَّس بالإنجليزية · تخرجت في أكتوبر 2024',
+        detail: 'برنامج يُدرَّس بالإنجليزية، وتخرجت في أكتوبر 2024',
       },
       {
         degree: 'مقررات ماجستير في الهندسة الصناعية',

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { content, shared } from './content'
 
+const TIMELINE_START_YEAR = 2020
+
 function getInitialLanguage() {
   try {
     return window.localStorage.getItem('portfolio-language:v3') === 'ar' ? 'ar' : 'en'
@@ -13,7 +15,7 @@ function updateMeta(selector, value) {
   document.querySelector(selector)?.setAttribute('content', value)
 }
 
-function ArrowIcon() {
+function ExternalIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24">
       <path d="M7 17 17 7M8 7h9v9" />
@@ -29,21 +31,105 @@ function DownloadIcon() {
   )
 }
 
-function SectionHeading({ number, eyebrow, children }) {
+// Three staggered schedule bars: the planning-board mark used across the page.
+function BrandMark() {
   return (
-    <div className="section-heading">
-      <div><span>{number}</span><p>{eyebrow}</p></div>
-      <h2>{children}</h2>
-    </div>
+    <svg className="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="4" y="7" width="13" height="4" rx="2" className="track-fill-procurement" />
+      <rect x="10" y="14" width="15" height="4" rx="2" className="track-fill-operations" />
+      <rect x="15" y="21" width="13" height="4" rx="2" className="track-fill-digital" />
+    </svg>
   )
 }
 
-function ProjectVisual({ kind }) {
+function monthIndex([year, month]) {
+  return (year - TIMELINE_START_YEAR) * 12 + (month - 1)
+}
+
+function CareerTimeline({ copy }) {
+  const today = new Date()
+  const todayPoint = [today.getFullYear(), today.getMonth() + 1]
+  const endYear = today.getFullYear() + 1
+  const span = (endYear - TIMELINE_START_YEAR) * 12
+  const toPercent = (point) => (monthIndex(point) / span) * 100
+  const todayPercent = toPercent(todayPoint) + ((today.getDate() - 1) / 31 / span) * 100
+  const years = Array.from({ length: endYear - TIMELINE_START_YEAR + 1 }, (_, index) => TIMELINE_START_YEAR + index)
+
+  const rows = [
+    ...copy.experience.map((item, index) => ({
+      ...shared.experienceTimeline[index],
+      key: `exp-${index}`,
+      href: `#exp-${index}`,
+      title: item.role,
+      detail: item.company,
+      date: item.date,
+    })),
+    ...copy.education.map((item, index) => ({
+      ...shared.educationTimeline[index],
+      track: 'education',
+      key: `edu-${index}`,
+      href: '#education',
+      title: item.degree,
+      detail: item.school,
+      date: item.date,
+    })),
+  ].sort((a, b) => monthIndex(a.start) - monthIndex(b.start))
+
   return (
-    <div className={`project-visual visual-${kind}`} aria-hidden="true">
-      <span className="visual-label">{kind.toUpperCase()}</span>
-      <div className="visual-canvas"><i /><i /><i /><i /></div>
-    </div>
+    <figure className="timeline-chart" style={{ '--today': `${todayPercent}%`, '--years': years.length - 1 }}>
+      <figcaption>
+        <h2>{copy.chart.title}</h2>
+        <p>{copy.chart.caption}</p>
+      </figcaption>
+
+      <div className="chart-body">
+        <div className="chart-axis" aria-hidden="true">
+          {years.slice(0, -1).map((year) => (
+            <span key={year} style={{ insetInlineStart: `${toPercent([year, 1])}%` }}>
+              {year}
+            </span>
+          ))}
+        </div>
+
+        <ol className="chart-rows">
+          {rows.map((row, index) => {
+            const start = toPercent(row.start)
+            const end = row.end ? toPercent([row.end[0], row.end[1] + 1]) : todayPercent
+            const ongoing = !row.end
+            return (
+              <li key={row.key} style={{ '--row': index }}>
+                <span className="chart-label">
+                  <strong>{row.title}</strong>
+                  <span>{row.detail}</span>
+                </span>
+                <span className="chart-lane">
+                  <a
+                    className={`chart-bar track-${row.track}${ongoing ? ' is-ongoing' : ''}`}
+                    href={row.href}
+                    style={{ insetInlineStart: `${start}%`, width: `${Math.max(end - start, 1.4)}%` }}
+                    aria-label={`${row.title}, ${row.detail}, ${row.date}${ongoing ? `, ${copy.chart.ongoing}` : ''}`}
+                  />
+                </span>
+              </li>
+            )
+          })}
+        </ol>
+
+        <div className="chart-today" aria-hidden="true">
+          <span className="chart-today-line" />
+          <span className="chart-today-label">{copy.chart.today}</span>
+        </div>
+      </div>
+
+      <ul className="chart-legend">
+        {Object.entries(copy.tracks).map(([track, label]) => (
+          <li key={track}>
+            <span className={`legend-swatch track-${track}`} aria-hidden="true" />
+            {label}
+          </li>
+        ))}
+      </ul>
+    </figure>
   )
 }
 
@@ -68,31 +154,13 @@ export default function App() {
     }
   }, [copy.meta.description, copy.meta.title, isArabic, language])
 
-  useEffect(() => {
-    const targets = document.querySelectorAll('.section-heading, .focus-grid article, .signal-grid, .experience-card, .project-card, .skills-grid article, .degree-card, .academic-grid article')
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          observer.unobserve(entry.target)
-        }
-      })
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
-    targets.forEach((element) => {
-      element.classList.add('reveal')
-      observer.observe(element)
-    })
-    return () => observer.disconnect()
-  }, [language])
-
   return (
     <>
       <a className="skip-link" href="#about">{copy.skip}</a>
 
       <header className="site-header">
         <a className="brand" href="#top" aria-label={copy.name}>
-          <span className="brand-mark">AA</span>
+          <BrandMark />
           <span className="brand-copy"><strong>{copy.name}</strong><small>{copy.brandRole}</small></span>
         </a>
         <nav aria-label={copy.navigationLabel}>
@@ -108,101 +176,97 @@ export default function App() {
 
       <main id="top">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="availability"><span />{copy.availability}</p>
-            <p className="eyebrow">{copy.eyebrow}</p>
-            <h1 id="hero-title"><span>{copy.name}</span>{copy.role}</h1>
+          <div className="hero-head">
+            <p className="availability"><span aria-hidden="true" />{copy.availability}</p>
+            <h1 id="hero-title"><span className="hero-name">{copy.name}</span>{copy.role}</h1>
+          </div>
+          <div className="hero-side">
             <p className="hero-intro">{copy.intro}</p>
             <div className="hero-actions">
-              <a className="button primary" href={`mailto:${shared.email}`}>{copy.contact}<ArrowIcon /></a>
+              <a className="button primary" href={`mailto:${shared.email}`}>{copy.contact}</a>
               <a className="button secondary" href={copy.downloadHref} download>{copy.download}<DownloadIcon /></a>
             </div>
-            <div className="social-row">
-              <a href={shared.linkedin} target="_blank" rel="me noreferrer">LinkedIn<ArrowIcon /></a>
-              <a href={shared.github} target="_blank" rel="me noreferrer">GitHub<ArrowIcon /></a>
-              <a href={`mailto:${shared.email}`}>{shared.email}</a>
-              <a href={shared.phoneHref}>{shared.phone}</a>
-            </div>
+            <ul className="contact-row">
+              <li><a href={shared.linkedin} target="_blank" rel="me noreferrer">LinkedIn<ExternalIcon /></a></li>
+              <li><a href={shared.github} target="_blank" rel="me noreferrer">GitHub<ExternalIcon /></a></li>
+              <li><a href={`mailto:${shared.email}`}>{shared.email}</a></li>
+              <li><a href={shared.phoneHref} dir="ltr">{shared.phone}</a></li>
+            </ul>
           </div>
-
-          <aside className="hero-dashboard" aria-label={copy.dashboardLabel}>
-            <div className="dashboard-top"><span>IE / DIGITAL</span><span className="status"><i />{copy.status}</span></div>
-            <div className="dashboard-now">
-              <p className="now-label">{copy.nowLabel}</p>
-              <ol>
-                {copy.now.map((item, index) => (
-                  <li key={item.title} className={index === 0 ? 'is-primary' : undefined}>
-                    <span className="now-dot" aria-hidden="true" />
-                    <div>
-                      <strong>{item.title}</strong>
-                      <span>{item.org}</span>
-                      <time>{item.date}</time>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <p className="now-text">{copy.dashboardText}</p>
-            </div>
-            <div className="dashboard-grid">
-              {copy.dashboardItems.map((item, index) => <div key={item}><span>0{index + 1}</span><strong>{item}</strong></div>)}
-            </div>
-            <div className="dashboard-location">{copy.location}</div>
-          </aside>
+          <CareerTimeline copy={copy} />
         </section>
 
-        <section className="section section-shell" id="about">
-          <SectionHeading number="01" eyebrow={copy.sectionEyebrows.about}>{copy.sections.about}</SectionHeading>
+        <section className="section section-shell" id="about" aria-labelledby="about-title">
+          <h2 className="section-title" id="about-title">{copy.sections.about}</h2>
           <div className="about-layout">
-            <p className="profile-copy">{copy.summary}</p>
-            <div className="focus-grid">
-              {copy.focus.map((item, index) => (
-                <article key={item.title}><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.text}</p></article>
-              ))}
+            <div>
+              <p className="profile-copy">{copy.summary}</p>
+              <dl className="signal-list">
+                {copy.signals.map((item) => (
+                  <div key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>
+                ))}
+              </dl>
             </div>
-          </div>
-          <div className="signal-grid">
-            {copy.signals.map((item) => <div key={item.label}><strong>{item.value}</strong><span>{item.label}</span></div>)}
+            <ul className="focus-list">
+              {copy.focus.map((item, index) => (
+                <li key={item.title} className={`track-${shared.focusTracks[index]}`}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        <section className="section experience-section" id="experience">
+        <section className="section experience-section" id="experience" aria-labelledby="experience-title">
           <div className="section-shell">
-            <SectionHeading number="02" eyebrow={copy.sectionEyebrows.experience}>{copy.sections.experience}</SectionHeading>
-            <div className="timeline">
+            <h2 className="section-title" id="experience-title">{copy.sections.experience}</h2>
+            <ol className="experience-list">
               {copy.experience.map((item, index) => (
-                <article className={`experience-card${item.current ? ' is-current' : ''}`} key={`${item.company}-${item.date}`}>
-                  <div className="experience-index">0{index + 1}</div>
+                <li
+                  id={`exp-${index}`}
+                  className={`experience-entry track-${shared.experienceTimeline[index].track}`}
+                  key={`${item.company}-${item.date}`}
+                >
                   <div className="experience-meta">
-                    {item.current && <span className="current-badge"><i />{copy.currentBadge}</span>}
-                    <time>{item.date}</time><span>{item.place}</span>
+                    <time>{item.date}</time>
+                    <span>{item.place}</span>
+                    {item.current && <span className="current-badge">{copy.currentBadge}</span>}
                   </div>
                   <div className="experience-content">
-                    <h3>{item.role}</h3><p className="company">{item.company}</p>
+                    <h3>{item.role}</h3>
+                    <p className="company">{item.company}</p>
                     <ul>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
                   </div>
-                </article>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
-        <section className="section projects-section" id="projects">
+        <section className="section projects-section" id="projects" aria-labelledby="projects-title">
           <div className="section-shell">
-            <SectionHeading number="03" eyebrow={copy.sectionEyebrows.projects}>{copy.sections.projects}</SectionHeading>
-            <p className="section-intro">{copy.projectsIntro}</p>
+            <div className="section-intro-row">
+              <h2 className="section-title" id="projects-title">{copy.sections.projects}</h2>
+              <p className="section-intro">{copy.projectsIntro}</p>
+            </div>
             <div className="project-grid">
-              {shared.projects.map((project, index) => {
+              {shared.projects.map((project) => {
                 const projectCopy = copy.projectCopy[project.id]
+                const image = project.id === 'aether' ? 'aether' : `${project.id}-${language}`
                 return (
                   <article className="project-card" key={project.id}>
-                    <ProjectVisual kind={project.id} />
+                    <a className="project-shot" href={project.live} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+                      <img src={`/projects/${image}.webp`} alt="" width="960" height="600" loading="lazy" decoding="async" />
+                    </a>
                     <div className="project-body">
-                      <div className="project-kicker"><span>0{index + 1}</span>{projectCopy.type}</div>
-                      <h3>{projectCopy.title}</h3><p>{projectCopy.description}</p>
-                      <div className="tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
+                      <p className="project-type">{projectCopy.type}</p>
+                      <h3>{projectCopy.title}</h3>
+                      <p>{projectCopy.description}</p>
+                      <ul className="tags">{project.stack.map((item) => <li key={item}>{item}</li>)}</ul>
                       <div className="project-links">
-                        <a href={project.live} target="_blank" rel="noreferrer" aria-label={`${copy.visit}: ${projectCopy.title}`}>{copy.visit}<ArrowIcon /></a>
-                        {project.repo && <a href={project.repo} target="_blank" rel="noreferrer" aria-label={`${copy.source}: ${projectCopy.title}`}>{copy.source}<ArrowIcon /></a>}
+                        <a href={project.live} target="_blank" rel="noreferrer" aria-label={`${copy.visit}: ${projectCopy.title}`}>{copy.visit}<ExternalIcon /></a>
+                        {project.repo && <a href={project.repo} target="_blank" rel="noreferrer" aria-label={`${copy.source}: ${projectCopy.title}`}>{copy.source}<ExternalIcon /></a>}
                       </div>
                     </div>
                   </article>
@@ -212,42 +276,50 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section section-shell" id="skills">
-          <SectionHeading number="04" eyebrow={copy.sectionEyebrows.skills}>{copy.sections.skills}</SectionHeading>
+        <section className="section section-shell" id="skills" aria-labelledby="skills-title">
+          <h2 className="section-title" id="skills-title">{copy.sections.skills}</h2>
           <div className="skills-grid">
-            {copy.skillGroups.map((group) => (
-              <article key={group.title}><h3>{group.title}</h3><ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul></article>
+            {copy.skillGroups.map((group, index) => (
+              <article key={group.title} className={shared.skillTracks[index] ? `track-${shared.skillTracks[index]}` : undefined}>
+                <h3>{group.title}</h3>
+                <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              </article>
             ))}
           </div>
         </section>
 
-        <section className="section education-section" id="education">
+        <section className="section education-section" id="education" aria-labelledby="education-title">
           <div className="section-shell">
-            <SectionHeading number="05" eyebrow={copy.sectionEyebrows.education}>{copy.sections.education}</SectionHeading>
+            <h2 className="section-title" id="education-title">{copy.sections.education}</h2>
             <div className="education-grid">
               <div className="education-list">
-                {copy.education.map((item, index) => (
-                  <article className={`degree-card${index ? ' degree-card-secondary' : ''}`} key={`${item.school}-${item.date}`}>
-                    <span className="degree-date">{item.date}</span><h3>{item.degree}</h3>
-                    <strong>{item.school}</strong><span>{item.place}</span><p>{item.detail}</p>
+                {copy.education.map((item) => (
+                  <article className="degree-card" key={`${item.school}-${item.date}`}>
+                    <time>{item.date}</time>
+                    <h3>{item.degree}</h3>
+                    <p className="degree-school"><strong>{item.school}</strong> {item.place}</p>
+                    <p>{item.detail}</p>
                   </article>
                 ))}
               </div>
-              <div className="academic-grid">
-                {copy.academic.map((item, index) => (
-                  <article key={item.title}><span>0{index + 1}</span><div><h3>{item.title}</h3><p>{item.description}</p></div></article>
+              <ul className="academic-list">
+                {copy.academic.map((item) => (
+                  <li key={item.title}><h3>{item.title}</h3><p>{item.description}</p></li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </section>
       </main>
 
       <footer>
-        <div><p className="footer-kicker">{copy.footerKicker}</p><h2>{copy.footer}</h2></div>
+        <div className="footer-copy">
+          <p className="footer-kicker">{copy.footerKicker}</p>
+          <h2>{copy.footer}</h2>
+        </div>
         <div className="footer-actions">
-          <a className="button light" href={`mailto:${shared.email}`}>{copy.contact}<ArrowIcon /></a>
-          <a href={shared.phoneHref}>{shared.phone}</a>
+          <a className="button light" href={`mailto:${shared.email}`}>{copy.contact}</a>
+          <a href={shared.phoneHref} dir="ltr">{shared.phone}</a>
           <a href={shared.linkedin} target="_blank" rel="me noreferrer">LinkedIn</a>
           <a href={shared.github} target="_blank" rel="me noreferrer">GitHub</a>
         </div>
