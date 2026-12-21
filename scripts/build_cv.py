@@ -18,7 +18,6 @@ from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
-INTER = ROOT / "node_modules/@fontsource-variable/inter/files"
 PLEX = ROOT / "node_modules/@fontsource/ibm-plex-sans-arabic/files"
 PDF_OUT = ROOT / "public/resumes"
 DOCX_OUT = ROOT / "output-docx"
@@ -63,6 +62,7 @@ def href(text):
 
 def rich(text):
     text = html.escape(text, quote=False).replace("،", "\u200f،\u200f")  # keeps Latin items in right-to-left order
+    text = re.sub(r"Six Sigma|Lean Manufacturing|entry-level|0\.5–1\.5%", r"<span class='keep'>\g<0></span>", text)
     return LINK.sub(lambda m: f'<a href="{href(m[0])}">{m[0]}</a>', text)
 
 
@@ -89,22 +89,23 @@ def section_html(section):
 
 def render(cv, lang):
     rtl = lang == "AR"
+    # Static font files only: Chrome turns variable fonts into Type 3 glyphs, which some CV parsers cannot read.
+    # Plex has no Ş or ş, so those two letters use Arial.
+    ranges = {"arabic": "U+0600-06FF, U+200C-200F", "latin-ext": "U+0100-024F, U+1E00-1EFF", "latin": "U+0000-00FF, U+2010-2027"}
     faces = "".join(
-        f"@font-face {{ font-family: Plex; font-weight: {w}; src: url('{(PLEX / f'ibm-plex-sans-arabic-arabic-{w}-normal.woff2').as_uri()}'); }}\n"
-        for w in (400, 500, 600, 700)
+        f"@font-face {{ font-family: Plex; font-weight: {w}; unicode-range: {r}; src: url('{(PLEX / f'ibm-plex-sans-arabic-{s}-{w}-normal.woff2').as_uri()}'); }}\n"
+        for w in (400, 600, 700) for s, r in ranges.items()
     )
     contact = [f"<bdi>{rich(c)}</bdi>" for c in cv["contact"]]
     contact = "<br>".join(" &nbsp;|&nbsp; ".join(row) for row in (contact[:3], contact[3:]))
     facts = "".join(f"<div><strong>{n}</strong><span>{t}</span></div>" for n, t in FACTS[lang])
     return f"""<!doctype html><html lang="{lang.lower()}" dir="{'rtl' if rtl else 'ltr'}"><head><meta charset="utf-8">
 <title>{cv['name']} - CV</title><style>
-@font-face {{ font-family: Inter; font-weight: 100 900; src: url('{(INTER / 'inter-latin-wght-normal.woff2').as_uri()}'); }}
-@font-face {{ font-family: Inter; font-weight: 100 900; src: url('{(INTER / 'inter-latin-ext-wght-normal.woff2').as_uri()}'); unicode-range: U+0100-024F, U+1E00-1EFF; }}
 {faces}
 @page {{ size: A4; margin: 13mm 0 7mm; }}
 @page :first {{ margin-top: 0; }}
 * {{ box-sizing: border-box; margin: 0; }}
-body {{ font: 9pt/{'1.5' if rtl else '1.42'} {'Plex, Inter' if rtl else 'Inter, Plex'}, sans-serif; color: #22313f; font-kerning: none; -webkit-print-color-adjust: exact; }}
+body {{ font: 9pt/{'1.5' if rtl else '1.42'} Plex, Arial, sans-serif; color: #22313f; font-kerning: none; -webkit-print-color-adjust: exact; }}
 a {{ color: inherit; text-decoration: none; unicode-bidi: isolate; direction: ltr; }}
 .top {{ padding: 9mm 15mm 5mm; color: #fff; background: linear-gradient(120deg, #071a2e, #0d3b61); }}
 h1 {{ font-size: 26pt; line-height: 1.15; letter-spacing: {'0' if rtl else '-.02em'}; }}
@@ -121,6 +122,8 @@ section:nth-of-type(n+5) {{ margin-top: 7mm; }}
 section:nth-of-type(n+4) :is(article, .row) {{ margin-top: 3mm; }}
 h2 {{ margin-bottom: 1.6mm; padding-bottom: .7mm; color: #075b8f; border-bottom: .35mm solid #cfdde7; font-size: 11pt; line-height: 1.3; break-after: avoid; }}
 .row {{ margin-top: .9mm; }}
+p, li {{ text-wrap: pretty; }}
+.keep {{ white-space: nowrap; }}
 .row b {{ color: #14283b; }}
 article {{ position: relative; margin-top: 1.7mm; break-inside: avoid; }}
 h3 {{ color: #14283b; font-size: 10pt; line-height: 1.4; }}
