@@ -23,7 +23,7 @@ This project presents professional experience, technical case studies, and downl
 - Industrial engineering experience and quantified academic projects
 - Technical case studies covering 3D visualization, secure workflows, and product systems
 - Downloadable English and Arabic CV PDFs
-- Python-based resume document generator
+- One script that builds both CVs from Markdown
 - Privacy-first design with no analytics, forms, cookies, or tracking
 
 ## Project Structure
@@ -31,8 +31,8 @@ This project presents professional experience, technical case studies, and downl
 - `src/content.js` is the shared source for Arabic and English portfolio copy.
 - `src/App.jsx` renders the sections, language switch, and CV download links.
 - `public/resumes/` contains the downloadable PDFs referenced by the site.
-- `scripts/build_cv_pdf.py` regenerates the one-page English and Arabic PDFs in `public/resumes/` (needs `npm ci` for fonts and Playwright).
-- `scripts/generate_resumes.py` produces editable Word files in `output-docx/`.
+- `resume/CV_EN.md` and `resume/CV_AR.md` hold the CV text.
+- `scripts/build_cv.py` builds the PDFs in `public/resumes/` and editable Word files in `output-docx/` (needs `npm ci` for fonts, and Chrome).
 
 ## Featured Work
 
@@ -60,7 +60,7 @@ Optional resume document generation:
 
 ```bash
 python -m pip install python-docx
-python scripts/generate_resumes.py
+python scripts/build_cv.py
 ```
 
 ## Privacy
