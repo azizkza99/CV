@@ -23,24 +23,6 @@ const shared = {
       live: 'https://eclipse-luxury-experience.vercel.app',
       stack: ['TanStack Start', 'React', 'TypeScript', 'Resend'],
     },
-    {
-      id: 'aether',
-      repo: 'https://github.com/azizkza99/aether-os',
-      live: 'https://aether-os-seven-kappa.vercel.app',
-      stack: ['React', 'JavaScript', 'Canvas', 'Web Audio'],
-    },
-    {
-      id: 'afoq',
-      repo: 'https://github.com/azizkza99/afoq-landing-page',
-      live: 'https://afoq-landing-page-alpha.vercel.app',
-      stack: ['React', 'JavaScript', 'Tailwind CSS', 'Vite'],
-    },
-    {
-      id: 'nexus',
-      repo: 'https://github.com/azizkza99/nexus-ai-template',
-      live: 'https://nexus-ai-rho-two.vercel.app',
-      stack: ['React', 'JavaScript', 'Tailwind CSS', 'Vite'],
-    },
   ],
 }
 
@@ -101,7 +83,7 @@ export const content = {
     signals: [
       { value: '20+', label: 'Months of hands-on experience' },
       { value: '2', label: 'Countries' },
-      { value: '6', label: 'Deployed digital projects' },
+      { value: '3', label: 'Deployed digital projects' },
       { value: '3', label: 'Languages' },
     ],
     experience: [
@@ -126,7 +108,7 @@ export const content = {
         bullets: [
           'Build AI-assisted workflow automations that reduce manual reporting, data entry, and repetitive operations tasks.',
           'Develop bilingual Arabic/English web applications with React, TypeScript, Supabase, and full RTL support.',
-          'Shipped six live projects, including a 3D product configurator and a secure workflow-inquiry system.',
+          'Shipped three live projects, including a 3D product configurator and a secure workflow-inquiry system.',
         ],
       },
       {
@@ -174,7 +156,7 @@ export const content = {
         ],
       },
     ],
-    projectsIntro: 'Six live projects built alongside my engineering work, covering product visualization, workflow automation, secure data capture, and bilingual UX. Each scope is described exactly as implemented.',
+    projectsIntro: 'Three live projects built alongside my engineering work, covering product visualization, workflow automation, secure data capture, and bilingual UX. Each scope is described exactly as implemented.',
     projectCopy: {
       form: {
         type: 'Industrial product visualization',
@@ -190,21 +172,6 @@ export const content = {
         type: 'Full-stack hospitality experience',
         title: 'ECLIPSE — Specialty Coffee Experience',
         description: 'A bilingual TanStack Start experience with guided coffee discovery, server-side validation, consent and anti-spam controls, and Resend email integration.',
-      },
-      aether: {
-        type: 'Interactive systems experiment',
-        title: 'Aether OS — Browser Desktop Environment',
-        description: 'A browser-based desktop experiment with window management, a command-driven terminal, an in-memory file system, Canvas visuals, and Web Audio interactions.',
-      },
-      afoq: {
-        type: 'Bilingual creative platform',
-        title: 'AFOQ — Arabic-First Studio Experience',
-        description: 'A responsive Arabic-first creative-studio concept with bilingual content architecture, optimized media presentation, structured service discovery, and polished interaction design.',
-      },
-      nexus: {
-        type: 'SaaS interface concept',
-        title: 'Nexus AI — Product Planning Workspace',
-        description: 'A bilingual browser-based SaaS concept for structuring product ideas and workflows, built as a responsive front-end prototype with clear information hierarchy and interaction states.',
       },
     },
     visit: 'Live demo',
@@ -242,13 +209,6 @@ export const content = {
         place: 'Istanbul, Türkiye',
         date: '2020 – 2024',
         detail: 'English-taught program · Graduated October 2024',
-      },
-      {
-        degree: "Master's Coursework in Industrial Engineering",
-        school: 'Abdullah Gül University',
-        place: 'Kayseri, Türkiye',
-        date: 'Jan – May 2026',
-        detail: 'One semester (Spring 2026) before returning to Saudi Arabia: Supply Chain Management, Marketing Management, and Mathematical Modeling',
       },
     ],
     academic: [
@@ -326,7 +286,7 @@ export const content = {
     signals: [
       { value: '+20', label: 'شهرًا من الخبرة العملية' },
       { value: '2', label: 'دول' },
-      { value: '6', label: 'مشاريع رقمية منشورة' },
+      { value: '3', label: 'مشاريع رقمية منشورة' },
       { value: '3', label: 'لغات' },
     ],
     experience: [
@@ -351,7 +311,7 @@ export const content = {
         bullets: [
           'أبني أتمتة لسير العمل مدعومة بالذكاء الاصطناعي تقلل التقارير اليدوية وإدخال البيانات والمهام التشغيلية المتكررة.',
           'أطور تطبيقات ويب عربية وإنجليزية باستخدام React وTypeScript وSupabase مع دعم كامل للاتجاه من اليمين لليسار.',
-          'أطلقت ستة مشاريع حية، منها أداة ثلاثية الأبعاد لتخصيص المنتجات ونظام آمن لاستقبال استفسارات سير العمل.',
+          'أطلقت ثلاثة مشاريع حية، منها أداة ثلاثية الأبعاد لتخصيص المنتجات ونظام آمن لاستقبال استفسارات سير العمل.',
         ],
       },
       {
@@ -399,7 +359,7 @@ export const content = {
         ],
       },
     ],
-    projectsIntro: 'ستة مشاريع حية بنيتها إلى جانب عملي الهندسي، تغطي عرض المنتجات وأتمتة سير العمل وجمع البيانات الآمن وتجربة المستخدم ثنائية اللغة. وُصف نطاق كل مشروع كما نُفذ فعليًا.',
+    projectsIntro: 'ثلاثة مشاريع حية بنيتها إلى جانب عملي الهندسي، تغطي عرض المنتجات وأتمتة سير العمل وجمع البيانات الآمن وتجربة المستخدم ثنائية اللغة. وُصف نطاق كل مشروع كما نُفذ فعليًا.',
     projectCopy: {
       form: {
         type: 'عرض منتجات صناعية ثلاثي الأبعاد',
@@ -415,21 +375,6 @@ export const content = {
         type: 'تجربة ضيافة متكاملة',
         title: 'ECLIPSE — تجربة للقهوة المختصة',
         description: 'تجربة ثنائية اللغة مبنية بـTanStack Start تشمل اكتشافًا موجهًا للقهوة وتحققًا من جهة الخادم وضوابط موافقة ومكافحة الرسائل المزعجة وتكاملًا مع Resend.',
-      },
-      aether: {
-        type: 'تجربة تفاعلية للأنظمة',
-        title: 'Aether OS — بيئة سطح مكتب داخل المتصفح',
-        description: 'تجربة سطح مكتب تعمل في المتصفح وتتضمن إدارة النوافذ ووحدة طرفية بالأوامر ونظام ملفات في الذاكرة ورسومات Canvas وتفاعلات Web Audio.',
-      },
-      afoq: {
-        type: 'منصة إبداعية ثنائية اللغة',
-        title: 'AFOQ — تجربة استوديو عربية أولًا',
-        description: 'مفهوم متجاوب لاستوديو إبداعي عربي أولًا مع بنية محتوى ثنائية اللغة وعرض وسائط محسّن واستكشاف منظم للخدمات وتصميم تفاعلي مصقول.',
-      },
-      nexus: {
-        type: 'مفهوم واجهة SaaS',
-        title: 'Nexus AI — مساحة لتخطيط المنتجات',
-        description: 'مفهوم SaaS ثنائي اللغة يعمل داخل المتصفح لتنظيم أفكار المنتجات وسير العمل، بُني كنموذج واجهة أمامية متجاوب بهيكل معلومات وحالات تفاعل واضحة.',
       },
     },
     visit: 'المعاينة الحية',
@@ -467,13 +412,6 @@ export const content = {
         place: 'إسطنبول، تركيا',
         date: '2020 – 2024',
         detail: 'برنامج يُدرَّس بالإنجليزية · تخرجت في أكتوبر 2024',
-      },
-      {
-        degree: 'مقررات ماجستير في الهندسة الصناعية',
-        school: 'Abdullah Gül University',
-        place: 'قيصري، تركيا',
-        date: 'يناير – مايو 2026',
-        detail: 'فصل دراسي واحد (ربيع 2026) قبل العودة إلى السعودية: إدارة سلاسل الإمداد وإدارة التسويق والنمذجة الرياضية',
       },
     ],
     academic: [
