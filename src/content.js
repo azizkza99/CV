@@ -48,7 +48,7 @@ export const content = {
   en: {
     meta: {
       title: 'Abdelaziz Abuthuraya | Industrial Engineer — Procurement, Supply Chain & AI Automation',
-      description: 'Industrial Engineer and Procurement Specialist in Jeddah with hands-on experience in procurement, supply chain, production planning, process improvement, EPC coordination, and AI-powered automation.',
+      description: 'Industrial Engineer and Procurement & Cash-in-Transit Specialist in Jeddah with hands-on experience in procurement, supply chain, production planning, process improvement, EPC coordination, and AI-powered automation.',
     },
     skip: 'Skip to content',
     navigationLabel: 'Main navigation',
@@ -56,7 +56,7 @@ export const content = {
     brandRole: 'Industrial Engineering · Procurement · AI Automation',
     role: 'Industrial engineer turning procurement, operations, and data into smarter workflows.',
     location: 'Jeddah, Saudi Arabia',
-    availability: 'Procurement Specialist in Jeddah • Open to opportunities across Saudi Arabia',
+    availability: 'Procurement & Cash-in-Transit Specialist in Jeddah • Open to opportunities across Saudi Arabia',
     eyebrow: 'Procurement • Supply chain • Production planning • AI automation',
     intro: 'I combine hands-on procurement, manufacturing, and EPC experience with AI-powered automation and bilingual software, so purchasing, production, and decisions run with less friction and clearer data.',
     contact: 'Start a conversation',
@@ -70,7 +70,7 @@ export const content = {
     dashboardText: 'Engineering judgment, operational context, and digital execution in one profile.',
     nowLabel: 'Now',
     now: [
-      { title: 'Procurement Specialist', org: 'Al Razzaz Establishment for Cash Transportation', date: 'Jun 2026 – Present' },
+      { title: 'Procurement & Cash-in-Transit Specialist', org: 'Al Razzaz Establishment for Cash Transportation', date: 'Jun 2026 – Present' },
       { title: 'Web & AI Automation Builder', org: 'Freelance · Remote', date: 'Aug 2026 – Present' },
     ],
     dashboardItems: ['Procurement', 'Supply chain', 'Planning', 'AI automation'],
@@ -91,7 +91,7 @@ export const content = {
       skills: 'Toolkit',
       education: 'Academic foundation',
     },
-    summary: 'Industrial Engineering graduate currently working as a Procurement Specialist in Saudi Arabia, with earlier hands-on experience in production planning, manufacturing operations, quality inspection, process improvement, and EPC coordination. Alongside this, I build AI-powered automations and bilingual web tools that remove manual reporting and repetitive work.',
+    summary: 'Industrial Engineering graduate currently working as a Procurement & Cash-in-Transit Specialist in Saudi Arabia, with earlier hands-on experience in production planning, manufacturing operations, quality inspection, process improvement, and EPC coordination. Alongside this, I build AI-powered automations and bilingual web tools that remove manual reporting and repetitive work.',
     focus: [
       { title: 'Procurement & supply chain', text: 'Purchase requests, supplier quotations, order follow-up, and cost-aware sourcing decisions.' },
       { title: 'Production planning', text: 'Daily schedules, workflow priorities, cross-functional coordination, and delivery alignment.' },
@@ -106,7 +106,7 @@ export const content = {
     ],
     experience: [
       {
-        role: 'Procurement Specialist',
+        role: 'Procurement & Cash-in-Transit Specialist',
         company: 'Al Razzaz Establishment for Cash Transportation',
         place: 'Makkah Region, Saudi Arabia',
         date: 'Jun 2026 – Present',
@@ -184,7 +184,7 @@ export const content = {
       kayan: {
         type: 'Workflow automation interface',
         title: 'Kayan — Workflow Discovery & Inquiry System',
-        description: 'An Arabic/English React interface with a working Supabase/PostgreSQL inquiry flow, localized validation, submission feedback, and Row Level Security policies.',
+        description: 'An Arabic/English React interface with a Supabase/PostgreSQL inquiry flow, localized validation, submission feedback, and Row Level Security policies.',
       },
       eclipse: {
         type: 'Full-stack hospitality experience',
@@ -262,7 +262,7 @@ export const content = {
       },
       {
         title: 'Human Resources Planning & Employee Selection',
-        description: 'Designed and analyzed a 14-question survey across eight companies covering workforce planning, selection, development, and succession planning.',
+        description: 'Analyzed a 14-question survey across eight companies covering workforce planning, selection, development, and succession planning.',
       },
     ],
     footerKicker: 'Operations become stronger when information becomes clearer',
@@ -273,7 +273,7 @@ export const content = {
   ar: {
     meta: {
       title: 'عبد العزيز أبو ثريا | مهندس صناعي — مشتريات وسلاسل إمداد وأتمتة بالذكاء الاصطناعي',
-      description: 'مهندس صناعي وأخصائي مشتريات في جدة بخبرة عملية في المشتريات وسلاسل الإمداد وتخطيط الإنتاج وتحسين العمليات وتنسيق مشاريع EPC والأتمتة بالذكاء الاصطناعي.',
+      description: 'مهندس صناعي وأخصائي مشتريات ونقل أموال في جدة بخبرة عملية في المشتريات وسلاسل الإمداد وتخطيط الإنتاج وتحسين العمليات وتنسيق مشاريع EPC والأتمتة بالذكاء الاصطناعي.',
     },
     skip: 'انتقل إلى المحتوى',
     navigationLabel: 'التنقل الرئيسي',
@@ -281,7 +281,7 @@ export const content = {
     brandRole: 'الهندسة الصناعية · المشتريات · الأتمتة بالذكاء الاصطناعي',
     role: 'مهندس صناعي يحوّل المشتريات والعمليات والبيانات إلى سير عمل أذكى.',
     location: 'جدة، المملكة العربية السعودية',
-    availability: 'أخصائي مشتريات في جدة • متاح للفرص في مختلف مناطق المملكة',
+    availability: 'أخصائي مشتريات ونقل الأموال في جدة • متاح للفرص في مختلف مناطق المملكة',
     eyebrow: 'المشتريات • سلاسل الإمداد • تخطيط الإنتاج • الأتمتة بالذكاء الاصطناعي',
     intro: 'أجمع بين الخبرة العملية في المشتريات والتصنيع ومشاريع EPC والأتمتة بالذكاء الاصطناعي والبرمجيات ثنائية اللغة، لتسير عمليات الشراء والإنتاج والقرارات بسلاسة أكبر وبيانات أوضح.',
     contact: 'ابدأ محادثة',
@@ -295,7 +295,7 @@ export const content = {
     dashboardText: 'حكم هندسي وسياق تشغيلي وتنفيذ رقمي في ملف مهني واحد.',
     nowLabel: 'حاليًا',
     now: [
-      { title: 'أخصائي مشتريات', org: 'مؤسسة الرزاز لنقل الأموال', date: 'يونيو 2026 – حتى الآن' },
+      { title: 'أخصائي مشتريات ونقل الأموال', org: 'مؤسسة الرزاز لنقل الأموال', date: 'يونيو 2026 – حتى الآن' },
       { title: 'مطور ويب وأتمتة بالذكاء الاصطناعي', org: 'عمل حر · عن بُعد', date: 'أغسطس 2026 – حتى الآن' },
     ],
     dashboardItems: ['المشتريات', 'سلاسل الإمداد', 'التخطيط', 'الأتمتة الذكية'],
@@ -316,7 +316,7 @@ export const content = {
       skills: 'مجموعة الأدوات',
       education: 'الأساس الأكاديمي',
     },
-    summary: 'خريج هندسة صناعية أعمل حاليًا أخصائي مشتريات في المملكة، مع خبرة سابقة عملية في تخطيط الإنتاج وعمليات التصنيع وفحص الجودة وتحسين العمليات وتنسيق مشاريع EPC. وإلى جانب ذلك أبني أتمتة بالذكاء الاصطناعي وأدوات ويب ثنائية اللغة تقلل التقارير اليدوية والأعمال المتكررة.',
+    summary: 'خريج هندسة صناعية أعمل حاليًا أخصائي مشتريات ونقل الأموال في المملكة، مع خبرة سابقة عملية في تخطيط الإنتاج وعمليات التصنيع وفحص الجودة وتحسين العمليات وتنسيق مشاريع EPC. وإلى جانب ذلك أبني أتمتة بالذكاء الاصطناعي وأدوات ويب ثنائية اللغة تقلل التقارير اليدوية والأعمال المتكررة.',
     focus: [
       { title: 'المشتريات وسلاسل الإمداد', text: 'طلبات الشراء وعروض أسعار الموردين ومتابعة أوامر الشراء وقرارات شراء واعية بالتكلفة.' },
       { title: 'تخطيط الإنتاج', text: 'الجداول اليومية وأولويات سير العمل والتنسيق بين الأقسام والالتزام بمواعيد التسليم.' },
@@ -331,7 +331,7 @@ export const content = {
     ],
     experience: [
       {
-        role: 'أخصائي مشتريات',
+        role: 'أخصائي مشتريات ونقل الأموال',
         company: 'مؤسسة الرزاز لنقل الأموال',
         place: 'منطقة مكة المكرمة، السعودية',
         date: 'يونيو 2026 – حتى الآن',
@@ -409,7 +409,7 @@ export const content = {
       kayan: {
         type: 'واجهة لأتمتة سير العمل',
         title: 'Kayan — نظام لاكتشاف سير العمل والاستفسارات',
-        description: 'واجهة عربية وإنجليزية مبنية بـReact تتضمن نموذج استفسار فعليًا على Supabase/PostgreSQL وتحققًا محليًا ورسائل استجابة وسياسات أمان على مستوى الصفوف.',
+        description: 'واجهة عربية وإنجليزية مبنية بـReact تتضمن نموذج استفسار مبنيًا على Supabase/PostgreSQL وتحققًا محليًا ورسائل استجابة وسياسات أمان على مستوى الصفوف.',
       },
       eclipse: {
         type: 'تجربة ضيافة متكاملة',
@@ -487,7 +487,7 @@ export const content = {
       },
       {
         title: 'تخطيط الموارد البشرية واختيار الموظفين',
-        description: 'صممت وحللت استبيانًا من 14 سؤالًا عبر 8 شركات لدراسة تخطيط القوى العاملة والاختيار والتطوير والتعاقب الوظيفي.',
+        description: 'حللت استبيانًا من 14 سؤالًا عبر 8 شركات لدراسة تخطيط القوى العاملة والاختيار والتطوير والتعاقب الوظيفي.',
       },
     ],
     footerKicker: 'تصبح العمليات أقوى عندما تصبح المعلومات أوضح',

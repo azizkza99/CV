@@ -6,7 +6,7 @@ A bilingual professional portfolio connecting industrial engineering, production
 
 ## Overview
 
-This project presents verified experience, technical case studies, and downloadable Arabic and English resumes in a responsive, print-friendly interface. It also includes a Python document-generation workflow for reproducible resume updates.
+This project presents professional experience, technical case studies, and downloadable Arabic and English resumes in a responsive, print-friendly interface. It also includes a Python document-generation workflow for reproducible resume updates.
 
 ## Tech Stack
 
