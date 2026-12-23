@@ -22,7 +22,7 @@ Industrial Engineering graduate (B.Sc., 2024) with internship experience in prod
 ## Work Experience
 
 ### Procurement & Cash-in-Transit Specialist
-Al Razzaz Establishment for Cash Transportation | Makkah Region, Saudi Arabia | Jun 2026 – Present
+Al Razzaz Establishment for Cash Transportation | Jeddah, Saudi Arabia | Jun 2026 – Present
 
 - Process internal purchase requests from specification through supplier selection to delivery.
 - Compare supplier quotations on price, quality, and lead time to support cost-effective purchasing decisions.

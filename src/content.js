@@ -90,7 +90,7 @@ export const content = {
       {
         role: 'Procurement & Cash-in-Transit Specialist',
         company: 'Al Razzaz Establishment for Cash Transportation',
-        place: 'Makkah Region, Saudi Arabia',
+        place: 'Jeddah, Saudi Arabia',
         date: 'Jun 2026 – Present',
         current: true,
         bullets: [
@@ -293,7 +293,7 @@ export const content = {
       {
         role: 'أخصائي مشتريات ونقل الأموال',
         company: 'مؤسسة الرزاز لنقل الأموال',
-        place: 'منطقة مكة المكرمة، السعودية',
+        place: 'جدة، السعودية',
         date: 'يونيو 2026 – حتى الآن',
         current: true,
         bullets: [
